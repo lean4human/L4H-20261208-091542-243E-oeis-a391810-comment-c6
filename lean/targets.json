@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091542-243E-oeis-a391810-comment-c6",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $r$, define the entries of row $r$ of OEIS A391810 by\n\n$$T(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{r+j},\\qquad 0\\le k\\le\\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2.$$\n\nPaul D. Hanna conjectured that for every integer $n\\ge 1$,\n\n$$T(2n-1,n^2)=(-1)^{n-1}.$$",
+          "title": "Hanna’s odd-row endpoint formula in OEIS A391810 (C.6)",
+          "value": "The formula gives the exact coefficient at the smallest exponent in each odd-numbered Laurent row. Its value is $1$ when $n$ is odd and $-1$ when $n$ is even."
+        },
+        "zh": {
+          "statement": "对每个正整数 $r$，定义 OEIS A391810 的第 $r$ 行各项为\n\n$$T(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{r+j},\\qquad 0\\le k\\le\\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2.$$\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 1$，都有\n\n$$T(2n-1,n^2)=(-1)^{n-1}.$$",
+          "title": "Hanna 的 OEIS A391810 奇数行末项公式（C.6）",
+          "value": "此式给出每个奇数行中最低次幂的精确系数。$n$ 为奇数时系数是 $1$，$n$ 为偶数时是 $-1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810/internal, revision 39 (February 3, 2026), %C (C.6), the %C row-bound line, and %F (1).",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang proved (C.6) in Corollary 3 of their 2026 note, version 4, p. 4 (DOI 10.5281/zenodo.23885969).",
+        "revision": "b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
+        "sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a"
+      },
+      "state": "preparing",
+      "target_digest": "01a17c5721fa62b466e0fcca42945d9bf757bf8afeb271f09fb7855ab4f39fc6"
+    }
+  }
 }
