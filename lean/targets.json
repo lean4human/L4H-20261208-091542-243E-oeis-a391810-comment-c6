@@ -24,6 +24,30 @@
           "value": "此式给出每个奇数行中最低次幂的精确系数。$n$ 为奇数时系数是 $1$，$n$ 为偶数时是 $-1$。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1, row 1 and column 1 give sign +1. For all rows under review the j = 0 term is zero.",
+        "correspondence": {
+          "conclusion": "The specified endpoint coefficient equals the sign (−1)^(n−1).",
+          "correspondence": "The frozen Lean statement keeps the row and column indices, the integer power on each summand, the negative coefficient degree and the sign power. In the quantified range the natural subtractions match the source.",
+          "definitions": "T(r,k) extracts the x^(−k) coefficient of the formal sum of xʲ(1 − xʲ)^(r+j), with integer j. For a positive row only finitely many j contribute to any fixed coefficient.",
+          "hypotheses": "The statement quantifies over n ≥ 1. Its derived row is positive and odd, and its derived column equals the row's inclusive bound.",
+          "reviewer": "site-review-rTA3h7lh-SK6wjcjFZyhqpA17U9dXOyJAKN-Fufkj6U",
+          "scope": "This is precisely the odd-row final-column assertion (C.6). The odd-row penultimate assertion, even-row assertions and complete-row sums or moments have separate bounds or conclusions.",
+          "source_statement": "OEIS A391810 revision 39, %C (C.6), the %N definition, the %C row-bound line and %F (1). Revision history records Hanna's addition in revision 2."
+        },
+        "dependencies": "Hanna's Formula (1) gives the row definition. The Lean target uses Mathlib LaurentSeries and HahnSeries.Summable.",
+        "domains": "Natural row, column and positive parameter, with integer summation indices and powers over ℚ((x)).",
+        "evidence": {
+          "audit_sha256": "1b621a18c08b9ea72bcd7e4f03ecfde32b296315fef4ad33e3ad269dfbcd55b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41af55e921f75c1202eaf350148a9967adaa383a5791880d40db4515e2b43061"
+        },
+        "nonvacuity": "The quantifier ranges over all positive integers and the corresponding odd rows are present in the source.",
+        "preparer": "site-publication-b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
+        "reviewer": "site-review-rTA3h7lh-SK6wjcjFZyhqpA17U9dXOyJAKN-Fufkj6U",
+        "source_sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a",
+        "target_digest": "01a17c5721fa62b466e0fcca42945d9bf757bf8afeb271f09fb7855ab4f39fc6"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
         "sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01a17c5721fa62b466e0fcca42945d9bf757bf8afeb271f09fb7855ab4f39fc6"
     }
   }
