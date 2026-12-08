@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j = 0 summand vanishes for every positive row. The exponent is allowed to be zero and to be negative for negative j.",
+      "clause": "formal-laurent-coefficient",
+      "conclusion": "The target takes the finite coefficient sum of the original bilateral family at the exponent −k.",
+      "definitions": "The monomial is HahnSeries.single j 1. The exponent of 1 − xʲ is the integer r + j. The requested Laurent coefficient has exponent −k.",
+      "dependencies": "Mathlib LaurentSeries and HahnSeries.Summable. With the pinned upstream definition of the summable family, coeff_hsum gives the same finite coefficient sum for every positive row.",
+      "hypotheses": "The expansion is formal at zero over the rationals. A negative exponent uses a Laurent-series inverse.",
+      "nonvacuity": "The orders of the nonzero summands grow toward both ends of the integer index set. Each coefficient has finite support in j.",
+      "quantifiers": "For every positive row r and permitted natural column k, sum over all integer j.",
+      "scope_and_credit": "Hanna's %N and Formula (1) specify the series and coefficient. Ma and Zhang justify its formal summability in Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, the row is 1 and its inclusive endpoint is column 1.",
+      "clause": "inclusive-odd-row-bound",
+      "conclusion": "Substitution gives B(2n − 1) = n², so the target column lies at the published endpoint.",
+      "definitions": "The inclusive row bound is B(r) = floor((r + 1)/2)².",
+      "dependencies": "Hanna's %C row-bound line and Formula (1) fix the inclusive range. The endpoint specialization evaluates that bound exactly.",
+      "hypotheses": "Since n ≥ 1, the natural subtraction 2n − 1 agrees with the integer row formula.",
+      "nonvacuity": "Every positive odd row has one such endpoint and the permitted columns include zero.",
+      "quantifiers": "Every natural n ≥ 1 identifies an odd positive row 2n − 1 and its endpoint column n².",
+      "scope_and_credit": "The range is Hanna's. The neighboring (C.7) specifies column n² − 1, and (C.8) and (C.9) concern even rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the exponent is zero and the coefficient is +1. The expression is +1 for odd n and −1 for even n.",
+      "clause": "signed-endpoint",
+      "conclusion": "The equation is T(2n − 1,n²) = (−1)^(n − 1) over the full stated range.",
+      "definitions": "The right-hand side is the natural power of −1 in ℚ. The left-hand side is the coefficient of x^(−n²) in row 2n − 1.",
+      "dependencies": "The exact compiled target uses the frozen Laurent coefficient definition. Corollary 3 proves the identity, and the first conjunct of HannaLaurentEndpoints.endpoints has the same scope.",
+      "hypotheses": "The sole index restriction is n ≥ 1, and r and k are determined by n.",
+      "nonvacuity": "All positive integers are admitted, so both signs occur.",
+      "quantifiers": "For every integer n ≥ 1, represented by a natural number under the identical lower bound.",
+      "scope_and_credit": "Paul D. Hanna added (C.6) in revision 2 on December 21, 2025. Haobo Ma and Wenlin Zhang proved it in version 4, page 4, Corollary 3, DOI 10.5281/zenodo.23885969.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41af55e921f75c1202eaf350148a9967adaa383a5791880d40db4515e2b43061",
+  "repository": "lean4human/L4H-20261208-091542-243E-oeis-a391810-comment-c6",
+  "reviewer_operation": "site-review-rTA3h7lh-SK6wjcjFZyhqpA17U9dXOyJAKN-Fufkj6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, published Chinese translation and fixed Target.lean agree with the statement in A391810 revision 39. Natural n ≥ 1 covers precisely the original positive integers. The monomial, integer power and coefficient at −k agree with Formula (1). The positive-j orders are j and the negative-j orders are j+(r+j)j, so each coefficient is a finite sum. At r = 2n − 1 the inclusive bound is n². The equation and boundary n = 1 match (C.6) exactly. The original proposer is Hanna, and Ma and Zhang's later Corollary 3 proves this complete assertion.",
+  "source_digest": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a",
+  "target_id": "proposition"
+}
