@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{r+j}",
+      "id": "formal-laurent-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (A391810C6.summand r j).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le k\\le\\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2",
+      "id": "inclusive-odd-row-bound",
+      "lean_fragment": "A391810C6.T (2 * n - 1) (n ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(2n-1,n^2)=(-1)^{n-1}",
+      "id": "signed-endpoint",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → A391810C6.T (2 * n - 1) (n ^ 2) = (-1 : ℚ) ^ (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
+  "reading": {
+    "en": {
+      "contribution": "Comment (C.6) asserts T(2n − 1,n²) = (−1)^(n − 1) for every positive n, with n² the inclusive endpoint column.",
+      "credit": "Paul D. Hanna posed (C.6) in OEIS A391810 revision 2 on December 21, 2025. Haobo Ma and Wenlin Zhang proved it in their version 4, Corollary 3, page 4.",
+      "motivation": "The formula determines the coefficient at the lowest exponent in every odd row of Hanna's Laurent triangle.",
+      "statement": "For each positive integer $r$, define the entries of row $r$ of OEIS A391810 by\n\n$$T(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{r+j},\\qquad 0\\le k\\le\\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2.$$\n\nPaul D. Hanna conjectured that for every integer $n\\ge 1$,\n\n$$T(2n-1,n^2)=(-1)^{n-1}.$$",
+      "title": "Hanna’s odd-row endpoint formula in OEIS A391810 (C.6)"
+    },
+    "zh": {
+      "contribution": "COMMENT (C.6) 对所有正整数 n 断言 T(2n−1,n²)=(−1)^(n−1)，其中 n² 为含端点列界的末列。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版提出 (C.6)。Haobo Ma 和 Wenlin Zhang 在第 4 版第 4 页推论 3 给出书面证明。",
+      "motivation": "该式确定 Hanna 的 Laurent 三角形中每一个奇数行最低次幂的系数。",
+      "statement": "对每个正整数 $r$，定义 OEIS A391810 的第 $r$ 行各项为\n\n$$T(r,k)=[x^{-k}]\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{r+j},\\qquad 0\\le k\\le\\left\\lfloor\\frac{r+1}{2}\\right\\rfloor^2.$$\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 1$，都有\n\n$$T(2n-1,n^2)=(-1)^{n-1}.$$",
+      "title": "Hanna 的 OEIS A391810 奇数行末项公式（C.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091542-243E-oeis-a391810-comment-c6",
+  "review_scope": {
+    "boundary_cases": "For n = 1, row 1 and column 1 give sign +1. For all rows under review the j = 0 term is zero.",
+    "correspondence": {
+      "conclusion": "The specified endpoint coefficient equals the sign (−1)^(n−1).",
+      "correspondence": "The frozen Lean statement keeps the row and column indices, the integer power on each summand, the negative coefficient degree and the sign power. In the quantified range the natural subtractions match the source.",
+      "definitions": "T(r,k) extracts the x^(−k) coefficient of the formal sum of xʲ(1 − xʲ)^(r+j), with integer j. For a positive row only finitely many j contribute to any fixed coefficient.",
+      "hypotheses": "The statement quantifies over n ≥ 1. Its derived row is positive and odd, and its derived column equals the row's inclusive bound.",
+      "reviewer": "site-review-rTA3h7lh-SK6wjcjFZyhqpA17U9dXOyJAKN-Fufkj6U",
+      "scope": "This is precisely the odd-row final-column assertion (C.6). The odd-row penultimate assertion, even-row assertions and complete-row sums or moments have separate bounds or conclusions.",
+      "source_statement": "OEIS A391810 revision 39, %C (C.6), the %N definition, the %C row-bound line and %F (1). Revision history records Hanna's addition in revision 2."
+    },
+    "dependencies": "Hanna's Formula (1) gives the row definition. The Lean target uses Mathlib LaurentSeries and HahnSeries.Summable.",
+    "domains": "Natural row, column and positive parameter, with integer summation indices and powers over ℚ((x)).",
+    "nonvacuity": "The quantifier ranges over all positive integers and the corresponding odd rows are present in the source.",
+    "preparer": "site-publication-b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
+    "reviewer": "site-review-rTA3h7lh-SK6wjcjFZyhqpA17U9dXOyJAKN-Fufkj6U",
+    "source_sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a",
+    "target_digest": "01a17c5721fa62b466e0fcca42945d9bf757bf8afeb271f09fb7855ab4f39fc6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810/internal, revision 39 (February 3, 2026), %C (C.6), the %C row-bound line, and %F (1).",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang proved (C.6) in Corollary 3 of their 2026 note, version 4, p. 4 (DOI 10.5281/zenodo.23885969).",
+    "revision": "b69a2e4e8ddf7f92b4b139b5bdcaf1a13b3abe7b",
+    "sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a"
+  },
+  "source_digest": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a",
+  "sources": {
+    "README.md": {
+      "sha256": "12641613db3d79059467d03d7508d32c94499b8e90fed1b0fb28777fd138fb3a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\nopen scoped BigOperators\n\nnoncomputable def A391810C6.monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n\n/-- The original summand at the integer index `j`, expanded at zero. -/\nnoncomputable def A391810C6.summand (r : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  A391810C6.monomial j * (1 - A391810C6.monomial j) ^ ((r : ℤ) + j)\n\n/-- The coefficient of `x^(-k)` in the bilateral Laurent series. -/\nnoncomputable def A391810C6.T (r k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (A391810C6.summand r j).coeff (-(k : ℤ))\n\n/-- Paul D. Hanna's OEIS A391810 COMMENT (C.6). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → A391810C6.T (2 * n - 1) (n ^ 2) = (-1 : ℚ) ^ (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "01a17c5721fa62b466e0fcca42945d9bf757bf8afeb271f09fb7855ab4f39fc6"
+  },
+  "target_id": "proposition"
+}
